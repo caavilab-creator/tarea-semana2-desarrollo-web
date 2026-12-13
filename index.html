@@ -3,26 +3,270 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Primera Página Web</title>
+    <meta name="description" content="Sistema de Gestión de Infraestructura y Soporte TI">
+    <meta name="author" content="Carlos Alfredo Ávila Bueno">
+    <title>Sistema de Gestión de Infraestructura y Soporte TI</title>
     <style>
-        body {
-            background-color: #1a2e22;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 40px;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-         </style>
+        body {
+            background-color: #1c1c9b;
+            color: #f7f7f7;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #0f3460;
+            color: #eee7e8;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 4px solid #31a74a;
+        }
+        header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        header h2 {
+            font-size: 1.1em;
+            color: #00adb5;
+            font-weight: normal;
+        }
+        nav {
+            background-color: #16213e;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        nav ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        nav ul li a:hover {
+            background-color: #af9297;
+        }
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 20px auto;
+            gap: 20px;
+            padding: 0 20px;
+        }
+        section {
+            flex: 2;
+            background-color: #0c1c47;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        section h2 {
+            color: #429793;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #00adb5;
+            padding-bottom: 8px;
+        }
+        section img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 10px;
+            margin: 15px auto;
+            display: block;
+        }
+        section ul {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+        section ul li {
+            margin-bottom: 8px;
+            color: #00adb5;
+        }
+        article {
+            background-color: #0f3460;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        aside {
+            flex: 1;
+            background-color: #0f3460;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #e94560;
+            min-width: 280px;
+        }
+        aside h2 {
+            color: #00adb5;
+            margin-bottom: 15px;
+        }
+        aside ul {
+            list-style: none;
+            margin-top: 10px;
+        }
+        aside ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid #16213e;
+        }
+        iframe {
+            width: 100%;
+            max-width: 560px;
+            height: 315px;
+            border: none;
+            border-radius: 10px;
+            display: block;
+            margin: 15px auto;
+        }
+        footer {
+            background-color: #0f3460;
+            color: #ffffff;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+            border-top: 4px solid #e94560;
+        }
+        footer h3 {
+            color: #e94560;
+            margin-bottom: 10px;
+        }
+        .contacto-info p {
+            margin-bottom: 10px;
+        }
+        .redes a {
+            color: #00adb5;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+        .redes a:hover {
+            color: #dfd6d8;
+        }
+    </style>
 </head>
 <body>
-    <!-- Título principal del proyecto -->
-    <h1>Sistema de Gestión de Infraestructura y Soporte TI</h1>
-    
-    <!-- Subtítulo con el propósito -->
-    <h2>Plataforma para administrar activos tecnológicos, incidencias y mantenimiento de redes</h2>
-    
-    <!-- Nombre del estudiante -->
-    <h3>Desarrollado por Carlos Alfredo Ávila Bueno</h3>
-    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600" alt="Tecnología e Infraestructura TI">
+
+    <!-- HEADER: Título principal del proyecto -->
+    <header>
+        <h1>Sistema de Gestión de Infraestructura y Soporte TI</h1>
+        <h2>Plataforma para administrar activos tecnológicos, incidencias y mantenimiento de redes</h2>
+    </header>
+
+    <!-- NAV: Menú de navegación -->
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#quienes-somos">Quiénes Somos</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN: Contenido principal -->
+    <main>
+
+        <!-- SECCIÓN: Inicio -->
+        <section id="inicio">
+            <h2>🏠 Inicio</h2>
+            <p>Bienvenido al <strong>Sistema de Gestión de Infraestructura y Soporte TI</strong>, una solución tecnológica diseñada para optimizar la administración de recursos informáticos en organizaciones públicas y privadas. Nuestra plataforma centraliza el control de equipos, la atención de incidencias y el monitoreo de redes en un solo lugar.</p>
+        </section>
+
+        <!-- SECCIÓN: Quiénes Somos (mínimo 100 palabras) -->
+        <section id="quienes-somos">
+            <h2>👥 Quiénes Somos</h2>
+            <p>Somos una iniciativa desarrollada por estudiantes de la carrera de Tecnologías de la Información de la Universidad Estatal Amazónica (UEA). Combinamos conocimientos en redes, desarrollo web, soporte técnico y administración de sistemas para crear herramientas funcionales bajo estándares internacionales de calidad y buenas prácticas de software.</p>
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600" alt="Infraestructura de Tecnologías de la Información">
+            <article>
+                <h3>🎯 Nuestra Misión</h3>
+                <p>Brindar soluciones tecnológicas eficientes, seguras y accesibles que impulsen la transformación digital de las organizaciones en la región amazónica y el Ecuador.</p>
+            <h4>🚀 Nuestra Visión</h4>
+             <p>Consolidarnos como líderes regionales en soluciones de gestión tecnológica, fomentando la innovación continua y el desarrollo profesional de los estudiantes de la Universidad Estatal Amazónica. </p>
+            </article>
+        </section>
+
+        <!-- SECCIÓN: Servicios -->
+        <section id="servicios">
+            <h2>🛠️ Servicios</h2>
+            <p>Ofrecemos una amplia gama de servicios tecnológicos especializados:</p>
+            <ul>
+                <li>Gestión de activos informáticos (hardware y software)</li>
+                <li>Mantenimiento preventivo y correctivo de equipos</li>
+                <li>Soporte técnico remoto y presencial</li>
+                <li>Administración de redes y servidores</li>
+                <li>Monitoreo de seguridad informática</li>
+                <li>Capacitación al personal en herramientas digitales</li>
+                <li>Desarrollo de soluciones web a medida</li>
+            </ul>
+        </section>
+
+        <!-- SECCIÓN: Video -->
+        <section id="video">
+            <h2>🎬 Video del Proyecto</h2>
+            <p>Conozca más sobre la administración de infraestructura tecnológica:</p>
+            <iframe 
+                src="https://www.youtube.com/embed/hRhl6HepzZc"
+                title="Gestión de Infraestructura TI"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </section>
+
+        <!-- SECCIÓN: Contacto -->
+        <section id="contacto">
+            <h2>📞 Contacto</h2>
+            <div class="contacto-info">
+                <p><strong>📧 Correo:</strong> ca.avilab@uea.edu.ec</p>
+                <p><strong>📱 Teléfono:</strong> +593 984022174</p>
+                <p><strong>📍 Dirección:</strong> Puyo, Pastaza, Ecuador - Universidad Estatal Amazónica</p>
+            </div>
+            <div class="redes">
+                <p><strong>Síguenos:</strong></p>
+                <a href="https://facebook.com" target="_blank">Facebook</a> |
+                <a href="https://instagram.com" target="_blank">Instagram</a> |
+                <a href="https://linkedin.com" target="_blank">LinkedIn</a> |
+                <a href="https://github.com/caavilab-creator" target="_blank">GitHub</a>|
+            </div>
+        </section>
+
+        <!-- ASIDE: Información complementaria -->
+        <aside>
+            <h2>📌 Información Adicional</h2>
+            <h3>🕒 Horarios de Atención</h3>
+            <ul>
+                <li>Lunes a Viernes: 08h00 - 17h00</li>
+                <li>Sábados: 08h00 - 12h00</li>
+                <li>Domingos: Cerrado</li>
+            </ul>
+            <h3>🎁 Promociones</h3>
+            <ul>
+                <li>Diagnóstico gratuito para nuevos clientes</li>
+                <li>20% de descuento en mantenimiento preventivo</li>
+                <li>Soporte 24/7 para empresas</li>
+            </ul>
+        </aside>
+
+    </main>
+
+    <!-- FOOTER: Pie de página -->
+    <footer>
+        <h3>Carlos Alfredo Ávila Bueno</h3>
+        <p>Asignatura: Desarrollo de Aplicaciones Web</p>
+        <p>Universidad Estatal Amazónica - 2026</p>
+    </footer>
+
 </body>
 </html>
