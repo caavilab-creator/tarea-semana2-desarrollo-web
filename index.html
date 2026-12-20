@@ -6,267 +6,459 @@
     <meta name="description" content="Sistema de Gestión de Infraestructura y Soporte TI">
     <meta name="author" content="Carlos Alfredo Ávila Bueno">
     <title>Sistema de Gestión de Infraestructura y Soporte TI</title>
+
+    <!-- Bootstrap 5 CSS vía CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
     <style>
+        /* ============ ESTILOS CSS3 PERSONALIZADOS ============ */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
-            background-color: #1c1c9b;
+            background: linear-gradient(135deg, #1c1c9b 0%, #0f3460 100%);
             color: #f7f7f7;
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Arial, sans-serif;
             line-height: 1.6;
         }
+
+        /* HEADER con efecto gradiente y sombra */
         header {
-            background-color: #0f3460;
+            background: linear-gradient(90deg, #0f3460, #16213e);
             color: #eee7e8;
             text-align: center;
-            padding: 30px 20px;
+            padding: 40px 20px;
             border-bottom: 4px solid #31a74a;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
         }
+
         header h1 {
-            font-size: 2.2em;
+            font-size: 2.4em;
             margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
         }
+
         header h2 {
             font-size: 1.1em;
             color: #00adb5;
             font-weight: normal;
         }
-        nav {
-            background-color: #16213e;
-            padding: 15px;
-            text-align: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
+
+        /* NAVBAR personalizado */
+        .navbar-custom {
+            background-color: #16213e !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
         }
-        nav ul {
-            list-style: none;
-            display: flex;
-            justify-content: center;
-            gap: 30px;
-            flex-wrap: wrap;
-        }
-        nav ul li a {
-            color: #ffffff;
-            text-decoration: none;
+
+        .navbar-custom .navbar-brand,
+        .navbar-custom .nav-link {
+            color: #ffffff !important;
             font-weight: bold;
-            padding: 8px 15px;
-            border-radius: 5px;
-            transition: background-color 0.3s;
+            transition: all 0.3s ease;
         }
-        nav ul li a:hover {
-            background-color: #af9297;
+
+        .navbar-custom .nav-link:hover {
+            color: #00adb5 !important;
+            transform: translateY(-2px);
         }
-        main {
-            display: flex;
-            flex-wrap: wrap;
-            max-width: 1200px;
-            margin: 20px auto;
-            gap: 20px;
-            padding: 0 20px;
-        }
+
+        /* SECCIONES con tarjetas visuales */
         section {
-            flex: 2;
             background-color: #0c1c47;
-            padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
         }
+
+        section:hover {
+            transform: translateY(-3px);
+        }
+
         section h2 {
             color: #429793;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             border-bottom: 2px solid #00adb5;
-            padding-bottom: 8px;
+            padding-bottom: 10px;
+            font-weight: bold;
         }
-        section img {
-            width: 100%;
-            max-width: 500px;
-            border-radius: 10px;
-            margin: 15px auto;
-            display: block;
-        }
-        section ul {
-            margin-left: 25px;
-            margin-top: 10px;
-        }
-        section ul li {
-            margin-bottom: 8px;
-            color: #00adb5;
-        }
-        article {
+
+        /* TARJETAS DE SERVICIOS */
+        .card-servicio {
             background-color: #0f3460;
-            padding: 15px;
-            border-radius: 8px;
-            margin-top: 15px;
-        }
-        aside {
-            flex: 1;
-            background-color: #0f3460;
-            padding: 25px;
-            border-radius: 10px;
-            border-left: 5px solid #e94560;
-            min-width: 280px;
-        }
-        aside h2 {
-            color: #00adb5;
-            margin-bottom: 15px;
-        }
-        aside ul {
-            list-style: none;
-            margin-top: 10px;
-        }
-        aside ul li {
-            padding: 8px 0;
-            border-bottom: 1px solid #16213e;
-        }
-        iframe {
-            width: 100%;
-            max-width: 560px;
-            height: 315px;
             border: none;
             border-radius: 10px;
-            display: block;
-            margin: 15px auto;
+            color: #f7f7f7;
+            transition: all 0.3s ease;
+            height: 100%;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
         }
+
+        .card-servicio:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 173, 181, 0.4);
+        }
+
+        .card-servicio .card-title {
+            color: #00adb5;
+            font-weight: bold;
+        }
+
+        .card-servicio .card-icon {
+            font-size: 2.5em;
+            color: #31a74a;
+            margin-bottom: 10px;
+        }
+
+        /* BOTONES personalizados */
+        .btn-custom {
+            background: linear-gradient(to right, #31a74a, #00adb5);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-custom:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(49, 167, 74, 0.5);
+            color: white;
+        }
+
+        /* FORMULARIO */
+        .form-control {
+            background-color: #16213e;
+            color: #ffffff;
+            border: 1px solid #00adb5;
+            border-radius: 8px;
+        }
+
+        .form-control:focus {
+            background-color: #16213e;
+            color: #ffffff;
+            border-color: #31a74a;
+            box-shadow: 0 0 8px rgba(49, 167, 74, 0.5);
+        }
+
+        .form-control::placeholder {
+            color: #a0a0a0;
+        }
+
+        .form-label {
+            color: #00adb5;
+            font-weight: bold;
+        }
+
+        /* ASIDE */
+        aside {
+            background: linear-gradient(135deg, #0f3460, #16213e);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #e94560;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        aside h2, aside h3 {
+            color: #00adb5;
+        }
+
+        aside ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        aside ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #1c1c9b;
+            color: #f7f7f7;
+        }
+
+        /* FOOTER */
         footer {
-            background-color: #0f3460;
+            background: linear-gradient(90deg, #0f3460, #16213e);
             color: #ffffff;
             text-align: center;
-            padding: 25px;
-            margin-top: 30px;
+            padding: 30px;
+            margin-top: 40px;
             border-top: 4px solid #e94560;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3);
         }
+
         footer h3 {
             color: #e94560;
             margin-bottom: 10px;
         }
-        .contacto-info p {
-            margin-bottom: 10px;
-        }
+
         .redes a {
             color: #00adb5;
             text-decoration: none;
             margin: 0 10px;
             font-weight: bold;
+            font-size: 1.3em;
+            transition: color 0.3s;
         }
+
         .redes a:hover {
-            color: #dfd6d8;
+            color: #31a74a;
+        }
+
+        /* MEDIA QUERIES - Diseño responsivo */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.6em;
+            }
+            header h2 {
+                font-size: 0.95em;
+            }
+            section {
+                padding: 20px;
+            }
+            section h2 {
+                font-size: 1.3em;
+            }
+        }
+
+        @media (max-width: 576px) {
+            header {
+                padding: 25px 15px;
+            }
+            header h1 {
+                font-size: 1.3em;
+            }
+            .card-servicio .card-icon {
+                font-size: 2em;
+            }
         }
     </style>
 </head>
 <body>
 
     <!-- HEADER: Título principal del proyecto -->
-    <header>
+    <header class="text-center">
         <h1>Sistema de Gestión de Infraestructura y Soporte TI</h1>
         <h2>Plataforma para administrar activos tecnológicos, incidencias y mantenimiento de redes</h2>
     </header>
 
-    <!-- NAV: Menú de navegación -->
-    <nav>
-        <ul>
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#quienes-somos">Quiénes Somos</a></li>
-            <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#contacto">Contacto</a></li>
-        </ul>
+    <!-- NAV: Menú de navegación responsivo con Bootstrap -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#inicio">
+                <i class="bi bi-hdd-rack"></i> Soporte TI
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#quienes-somos">Quiénes Somos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#video">Video</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
     </nav>
 
-    <!-- MAIN: Contenido principal -->
-    <main>
+    <!-- MAIN: Contenido principal con sistema de grillas -->
+    <main class="container my-4">
+        <div class="row">
 
-        <!-- SECCIÓN: Inicio -->
-        <section id="inicio">
-            <h2>🏠 Inicio</h2>
-            <p>Bienvenido al <strong>Sistema de Gestión de Infraestructura y Soporte TI</strong>, una solución tecnológica diseñada para optimizar la administración de recursos informáticos en organizaciones públicas y privadas. Nuestra plataforma centraliza el control de equipos, la atención de incidencias y el monitoreo de redes en un solo lugar.</p>
-        </section>
+            <!-- Columna principal -->
+            <div class="col-lg-8">
 
-        <!-- SECCIÓN: Quiénes Somos (mínimo 100 palabras) -->
-        <section id="quienes-somos">
-            <h2>👥 Quiénes Somos</h2>
-            <p>Somos una iniciativa desarrollada por estudiantes de la carrera de Tecnologías de la Información de la Universidad Estatal Amazónica (UEA). Combinamos conocimientos en redes, desarrollo web, soporte técnico y administración de sistemas para crear herramientas funcionales bajo estándares internacionales de calidad y buenas prácticas de software.</p>
-            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600" alt="Infraestructura de Tecnologías de la Información">
-            <article>
-                <h3>🎯 Nuestra Misión</h3>
-                <p>Brindar soluciones tecnológicas eficientes, seguras y accesibles que impulsen la transformación digital de las organizaciones en la región amazónica y el Ecuador.</p>
-            <h4>🚀 Nuestra Visión</h4>
-             <p>Consolidarnos como líderes regionales en soluciones de gestión tecnológica, fomentando la innovación continua y el desarrollo profesional de los estudiantes de la Universidad Estatal Amazónica. </p>
-            </article>
-        </section>
+                <!-- SECCIÓN: Inicio -->
+                <section id="inicio" class="text-center">
+                    <h2>🏠 Inicio</h2>
+                    <p class="lead">Bienvenido al <strong>Sistema de Gestión de Infraestructura y Soporte TI</strong>, una solución tecnológica diseñada para optimizar la administración de recursos informáticos en organizaciones públicas y privadas.</p>
+                    <p>Nuestra plataforma centraliza el control de equipos, la atención de incidencias y el monitoreo de redes en un solo lugar.</p>
+                    <a href="#servicios" class="btn btn-custom mt-3">
+                        <i class="bi bi-arrow-right-circle"></i> Ver Servicios
+                    </a>
+                </section>
 
-        <!-- SECCIÓN: Servicios -->
-        <section id="servicios">
-            <h2>🛠️ Servicios</h2>
-            <p>Ofrecemos una amplia gama de servicios tecnológicos especializados:</p>
-            <ul>
-                <li>Gestión de activos informáticos (hardware y software)</li>
-                <li>Mantenimiento preventivo y correctivo de equipos</li>
-                <li>Soporte técnico remoto y presencial</li>
-                <li>Administración de redes y servidores</li>
-                <li>Monitoreo de seguridad informática</li>
-                <li>Capacitación al personal en herramientas digitales</li>
-                <li>Desarrollo de soluciones web a medida</li>
-            </ul>
-        </section>
+                <!-- SECCIÓN: Quiénes Somos -->
+                <section id="quienes-somos">
+                    <h2>👥 Quiénes Somos</h2>
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <p>Somos una iniciativa desarrollada por estudiantes de la carrera de Tecnologías de la Información de la <strong>Universidad Estatal Amazónica (UEA)</strong>. Combinamos conocimientos en redes, desarrollo web, soporte técnico y administración de sistemas para crear herramientas funcionales bajo estándares internacionales de calidad.</p>
+                        </div>
+                        <div class="col-md-6 text-center">
+                            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600"
+                                 alt="Infraestructura de Tecnologías de la Información"
+                                 class="img-fluid rounded shadow">
+                        </div>
+                    </div>
 
-        <!-- SECCIÓN: Video -->
-        <section id="video">
-            <h2>🎬 Video del Proyecto</h2>
-            <p>Conozca más sobre la administración de infraestructura tecnológica:</p>
-            <iframe 
-                src="https://www.youtube.com/embed/hRhl6HepzZc"
-                title="Gestión de Infraestructura TI"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowfullscreen>
-            </iframe>
-        </section>
+                    <article class="mt-4 p-3" style="background-color: #0f3460; border-radius: 10px;">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h3>🎯 Nuestra Misión</h3>
+                                <p>Brindar soluciones tecnológicas eficientes, seguras y accesibles que impulsen la transformación digital de las organizaciones en la región amazónica y el Ecuador.</p>
+                            </div>
+                            <div class="col-md-6">
+                                <h4>🚀 Nuestra Visión</h4>
+                                <p>Consolidarnos como líderes regionales en soluciones de gestión tecnológica, fomentando la innovación continua y el desarrollo profesional de los estudiantes de la UEA.</p>
+                            </div>
+                        </div>
+                    </article>
+                </section>
 
-        <!-- SECCIÓN: Contacto -->
-        <section id="contacto">
-            <h2>📞 Contacto</h2>
-            <div class="contacto-info">
-                <p><strong>📧 Correo:</strong> ca.avilab@uea.edu.ec</p>
-                <p><strong>📱 Teléfono:</strong> +593 984022174</p>
-                <p><strong>📍 Dirección:</strong> Puyo, Pastaza, Ecuador - Universidad Estatal Amazónica</p>
+                <!-- SECCIÓN: Servicios con TARJETAS de Bootstrap -->
+                <section id="servicios">
+                    <h2 class="text-center">🛠️ Servicios</h2>
+                    <p class="text-center mb-4">Ofrecemos una amplia gama de servicios tecnológicos especializados:</p>
+                    <div class="row g-3">
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card card-servicio p-3">
+                                <div class="card-icon text-center"><i class="bi bi-pc-display"></i></div>
+                                <h5 class="card-title text-center">Gestión de Activos</h5>
+                                <p class="card-text">Control de hardware y software de la organización.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card card-servicio p-3">
+                                <div class="card-icon text-center"><i class="bi bi-tools"></i></div>
+                                <h5 class="card-title text-center">Mantenimiento</h5>
+                                <p class="card-text">Preventivo y correctivo de equipos informáticos.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card card-servicio p-3">
+                                <div class="card-icon text-center"><i class="bi bi-headset"></i></div>
+                                <h5 class="card-title text-center">Soporte Técnico</h5>
+                                <p class="card-text">Atención remota y presencial especializada.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card card-servicio p-3">
+                                <div class="card-icon text-center"><i class="bi bi-diagram-3"></i></div>
+                                <h5 class="card-title text-center">Redes y Servidores</h5>
+                                <p class="card-text">Administración profesional de infraestructura.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card card-servicio p-3">
+                                <div class="card-icon text-center"><i class="bi bi-shield-lock"></i></div>
+                                <h5 class="card-title text-center">Seguridad Informática</h5>
+                                <p class="card-text">Monitoreo y protección de sistemas.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card card-servicio p-3">
+                                <div class="card-icon text-center"><i class="bi bi-code-slash"></i></div>
+                                <h5 class="card-title text-center">Desarrollo Web</h5>
+                                <p class="card-text">Soluciones web a medida para tu negocio.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN: Video -->
+                <section id="video" class="text-center">
+                    <h2>🎬 Video del Proyecto</h2>
+                    <p>Conozca más sobre la administración de infraestructura tecnológica:</p>
+                    <div class="ratio ratio-16x9">
+                        <iframe
+                            src="https://www.youtube.com/embed/hRhl6HepzZc"
+                            title="Gestión de Infraestructura TI"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN: Contacto con FORMULARIO -->
+                <section id="contacto">
+                    <h2>📞 Contacto</h2>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <h4>Información de contacto</h4>
+                            <p><i class="bi bi-envelope-fill"></i> <strong>Correo:</strong> ca.avilab@uea.edu.ec</p>
+                            <p><i class="bi bi-telephone-fill"></i> <strong>Teléfono:</strong> +593 984022174</p>
+                            <p><i class="bi bi-geo-alt-fill"></i> <strong>Dirección:</strong> Puyo, Pastaza, Ecuador - UEA</p>
+
+                            <h5 class="mt-3">Síguenos:</h5>
+                            <div class="redes">
+                                <a href="https://facebook.com" target="_blank"><i class="bi bi-facebook"></i></a>
+                                <a href="https://instagram.com" target="_blank"><i class="bi bi-instagram"></i></a>
+                                <a href="https://linkedin.com" target="_blank"><i class="bi bi-linkedin"></i></a>
+                                <a href="https://github.com/caavilab-creator" target="_blank"><i class="bi bi-github"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h4>Envíanos un mensaje</h4>
+                            <form>
+                                <div class="mb-3">
+                                    <label for="nombre" class="form-label">Nombre</label>
+                                    <input type="text" class="form-control" id="nombre" placeholder="Tu nombre" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Correo electrónico</label>
+                                    <input type="email" class="form-control" id="email" placeholder="tucorreo@ejemplo.com" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="asunto" class="form-label">Asunto</label>
+                                    <input type="text" class="form-control" id="asunto" placeholder="Asunto del mensaje" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="mensaje" class="form-label">Mensaje</label>
+                                    <textarea class="form-control" id="mensaje" rows="4" placeholder="Escribe tu mensaje..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-custom w-100">
+                                    <i class="bi bi-send"></i> Enviar mensaje
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
             </div>
-            <div class="redes">
-                <p><strong>Síguenos:</strong></p>
-                <a href="https://facebook.com" target="_blank">Facebook</a> |
-                <a href="https://instagram.com" target="_blank">Instagram</a> |
-                <a href="https://linkedin.com" target="_blank">LinkedIn</a> |
-                <a href="https://github.com/caavilab-creator" target="_blank">GitHub</a>|
-            </div>
-        </section>
 
-        <!-- ASIDE: Información complementaria -->
-        <aside>
-            <h2>📌 Información Adicional</h2>
-            <h3>🕒 Horarios de Atención</h3>
-            <ul>
-                <li>Lunes a Viernes: 08h00 - 17h00</li>
-                <li>Sábados: 08h00 - 12h00</li>
-                <li>Domingos: Cerrado</li>
-            </ul>
-            <h3>🎁 Promociones</h3>
-            <ul>
-                <li>Diagnóstico gratuito para nuevos clientes</li>
-                <li>20% de descuento en mantenimiento preventivo</li>
-                <li>Soporte 24/7 para empresas</li>
-            </ul>
-        </aside>
+            <!-- ASIDE: Columna lateral -->
+            <aside class="col-lg-4">
+                <h2>📌 Información Adicional</h2>
+                <h3>🕒 Horarios de Atención</h3>
+                <ul>
+                    <li><i class="bi bi-clock"></i> Lunes a Viernes: 08h00 - 17h00</li>
+                    <li><i class="bi bi-clock"></i> Sábados: 08h00 - 12h00</li>
+                    <li><i class="bi bi-x-circle"></i> Domingos: Cerrado</li>
+                </ul>
 
+                <h3 class="mt-4">🎁 Promociones</h3>
+                <ul>
+                    <li><i class="bi bi-gift"></i> Diagnóstico gratuito para nuevos clientes</li>
+                    <li><i class="bi bi-percent"></i> 20% de descuento en mantenimiento preventivo</li>
+                    <li><i class="bi bi-headset"></i> Soporte 24/7 para empresas</li>
+                </ul>
+
+                <a href="#contacto" class="btn btn-custom w-100 mt-3">
+                    <i class="bi bi-chat-dots"></i> Contáctanos
+                </a>
+            </aside>
+
+        </div>
     </main>
 
-    <!-- FOOTER: Pie de página -->
+    <!-- FOOTER -->
     <footer>
         <h3>Carlos Alfredo Ávila Bueno</h3>
         <p>Asignatura: Desarrollo de Aplicaciones Web</p>
         <p>Universidad Estatal Amazónica - 2026</p>
     </footer>
 
+    <!-- Bootstrap 5 JS vía CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
